@@ -1244,8 +1244,11 @@ img {
   gap: 6px;
   margin: 40px 0 0;
 }
+/* 박스는 링크(a)와 현재페이지(strong)에만 — 티스토리가 각 항목을 span으로
+   한 번 더 감싸도 박스가 이중으로 겹치지 않도록 span 은 제외 */
 .paging a,
-.paging span {
+.paging strong,
+.paging .selected {
   min-width: 38px;
   height: 38px;
   padding: 0 10px;
@@ -1256,11 +1259,18 @@ img {
   border-radius: 9px;
   font-family: var(--font-mono);
   font-size: 13px;
+  font-weight: 500;
   color: var(--text-2);
+  text-decoration: none;
   transition:
     border-color 0.15s,
     color 0.15s,
     background 0.15s;
+}
+/* 래퍼 span 은 레이아웃만, 테두리/배경 없음 */
+.paging span {
+  display: inline-flex;
+  align-items: center;
 }
 .paging a:hover {
   border-color: var(--accent-border);
@@ -1272,6 +1282,7 @@ img {
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
+  font-weight: 700;
 }
 
 /* article body — Tistory 본문(이미지/표 등) 보정 */
