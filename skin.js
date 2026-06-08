@@ -1,10 +1,10 @@
-// ROOT_LOG (Tistory) — theme toggle, reading progress, auto-TOC, code copy
+// Monolog (Tistory) — theme toggle, reading progress, auto-TOC, code copy
 (function () {
   var root = document.documentElement;
 
   // ---- theme (persist) ----
   try {
-    var saved = localStorage.getItem('rootlog-theme');
+    var saved = localStorage.getItem('monolog-theme');
     if (saved) root.setAttribute('data-theme', saved);
     else if (
       window.matchMedia &&
@@ -18,7 +18,7 @@
       var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
       try {
-        localStorage.setItem('rootlog-theme', next);
+        localStorage.setItem('monolog-theme', next);
       } catch (e) {}
     });
 
