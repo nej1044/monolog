@@ -20,5 +20,5 @@
 - 스킨 설정 변수: 키워드 문구·홈 제목/설명·로고(이미지/글자)·프로필 직함·강조 색상
 - 미리보기 이미지 4종, CC BY-NC 4.0
 
-[Unreleased]: https://github.com/nej1044/tistory-monolog-skin/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/nej1044/tistory-monolog-skin/releases/tag/v1.0.0
+[Unreleased]: https://github.com/nej1044/monolog/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/nej1044/monolog/releases/tag/v1.0.0
