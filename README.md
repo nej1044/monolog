@@ -35,6 +35,7 @@ tistory-skin-upload/
 | **상단 키워드 문구** (`eyebrow`) | 홈·목록 화면 큰 제목 위 작은 키워드 줄. 비우면 숨겨짐 | `react · typescript · product` |
 | **로고 이미지** (`logoImage`) | 헤더·사이드바 프로필 로고. 업로드하면 글자 대신 이미지 표시 | (없음) |
 | **로고 글자** (`logoText`) | 로고 이미지가 없을 때 표시되는 글자(1글자 권장) | `R` |
+| **프로필 직함** (`profileRole`) | 사이드바 프로필 이름 아래 한 줄 직함. 비우면 숨겨짐 | `tech blog` |
 
 > HTML 편집으로 직접 붙여넣어 쓰는 경우엔 스킨 설정 UI가 없으므로, `skin.html` 에서 `[##_var_eyebrow_##]` · `[##_var_logoText_##]` 부분을 원하는 값으로 직접 바꾸고 로고 이미지 분기(`<s_if_var_logoImage>`)는 지운 뒤 쓰면 됩니다.
 

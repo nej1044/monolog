@@ -43,6 +43,13 @@
                 <type>STRING</type>
                 <default>R</default>
             </variable>
+            <variable>
+                <name>profileRole</name>
+                <label>프로필 직함</label>
+                <description>사이드바 프로필에서 이름 아래 표시되는 한 줄 직함입니다. 비워두면 표시되지 않습니다. 예: Frontend Developer</description>
+                <type>STRING</type>
+                <default>tech blog</default>
+            </variable>
         </variablegroup>
     </variables>
 </skin>
