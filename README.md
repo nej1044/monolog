@@ -45,12 +45,13 @@ tistory-skin-upload/
 |---|---|
 | 공통 | `<s_t3>`, `[##_title_##]`, `[##_desc_##]`, `[##_blog_link_##]`, `[##_blogger_##]`, `[##_body_id_##]`, `[##_page_title_##]`, `[##_rss_url_##]`, `[##_taglog_link_##]`, `[##_guestbook_link_##]` |
 | 광고 | `[##_revenue_list_upper_##]`, `[##_revenue_list_lower_##]` |
-| 글 목록 | `<s_index_article_rep>` + `[##_article_rep_summary_##]` · 썸네일 · 카테고리 · 날짜 · 댓글수 |
-| 페이징 | `<s_paging>` / `<s_paging_rep>` / `[##_paging_rep_link_##]` |
+| 홈 목록 | `<s_index_article_rep>` + `[##_article_rep_summary_##]` · 썸네일 · 카테고리 · 날짜 · 댓글수 |
+| 카테고리/태그/검색/보관함 목록 | `<s_list>` / `<s_list_rep>` + `[##_list_conform_##]` · `[##_list_count_##]` · `[##_list_rep_summary_##]` · `[##_list_rep_regdate_##]` |
+| 페이징 | `<s_paging>` / `<s_paging_rep>` + `[##_prev_page_##]` · `[##_paging_rep_link_##]` · `[##_paging_rep_link_num_##]` · `[##_next_page_##]` |
 | 글 본문 | `<s_permalink_article_rep>` + `[##_article_rep_desc_##]` |
 | 태그 | `<s_tag_label>` / `[##_tag_label_rep_##]` |
 | 이전·다음·관련글 | `<s_article_prev>` / `<s_article_next>` / `<s_article_related>` |
-| 댓글 | `<s_rp>` / `<s_rp_rep>` / `<s_rp_input_form>` |
+| 댓글 | `[##_comment_group_##]` (기본 댓글 치환자) |
 | 사이드바 | `[##_category_list_##]`, `[##_count_today_##]`, `[##_count_total_##]` |
 | 공지 | `<s_notice_rep>` |
 
@@ -59,12 +60,11 @@ tistory-skin-upload/
 `<body id="[##_body_id_##]">` 가 페이지마다 다른 id(`tt-body-index`, `tt-body-page`, `tt-body-category`…)를 받습니다.
 CSS 가 이 id 로 분기합니다:
 
-- **홈**(index): 인트로 hero(키워드/제목/설명) + 글 목록 + 사이드바
-- **카테고리/태그/아카이브**(category/tag/archive): skin.js 가 URL에서 현재 이름을 읽어 제목 배너를 표시 + 글 목록 + 사이드바
-- **검색**(search): `<s_list>` "검색 결과 N건" 헤더 + 글 목록 + 사이드바
+- **홈**(index): 인트로 hero(키워드/제목/설명) + `<s_index_article_rep>` 글 목록 + 사이드바
+- **카테고리/태그/검색/보관함**(category/tag/search/archive): `<s_list>` 헤더(`[##_list_conform_##]` = 카테고리명/검색어/태그명, `[##_list_count_##]` 건수) + `<s_list_rep>` 글 목록 + 사이드바
 - **글 화면**(page): 사이드바 숨김, 본문 가운데 정렬, skin.js 가 본문 `h2/h3` 로 우측 TOC 자동 생성
 
-> 카테고리/태그 배너는 티스토리에 "현재 카테고리 이름" 치환자가 없어, skin.js 가 주소(`/category/...`, `/tag/...`)에서 이름을 읽어 채웁니다. JS가 꺼져 있으면 배너는 표시되지 않고 글 목록만 보입니다.
+> 티스토리는 **홈 목록(`s_index_article_rep`)**과 **카테고리·검색·태그 목록(`s_list`/`s_list_rep`)**의 치환자 계열이 다릅니다. 둘은 페이지 타입별로 한쪽만 렌더링되므로 양쪽 블록을 모두 둡니다. 현재 카테고리/검색어 이름은 `[##_list_conform_##]` 로 네이티브 표시됩니다.
 
 ## 미리보기
 
@@ -78,8 +78,12 @@ CSS 가 이 id 로 분기합니다:
 이 스킨은 **[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)** 으로 배포됩니다.
 자유롭게 사용·수정·재배포할 수 있으나 **저작자 표시**가 필요하며 **상업적 사용은 금지**됩니다. 자세한 내용은 [`LICENSE`](LICENSE) 참고.
 
+## 댓글
+
+댓글은 공식 권장 방식인 **기본 댓글 치환자 `[##_comment_group_##]`** 를 사용합니다. 티스토리가 댓글 개수·목록·작성폼을 통째로 렌더링하므로 기능 변경에도 스킨 수정이 필요 없습니다. 기본 스타일이 적용되며, 디자인을 더 맞추려면 `.tt-area-reply`, `.tt-box-write` 등 티스토리 댓글 클래스에 CSS 를 추가하면 됩니다.
+
 ## 확인 필요 (테스트 권장)
 
-댓글 입력폼 치환자(`[##_rp_input_name_##]`, `[##_rp_input_comment_##]`, `[##_rp_input_button_##]` 등)는
-티스토리 버전에 따라 동작이 다를 수 있습니다. 실제 블로그에서 댓글 작성을 한 번 테스트해보고,
-이상하면 댓글 영역만 티스토리 기본 스킨의 `<s_rp>` 블록으로 교체하면 됩니다.
+- **페이징** `[##_no_more_prev_##]`/`[##_no_more_next_##]` 의 비활성 클래스 처리는 블로그에서 한 번 확인하세요.
+- 글이 여러 개인 카테고리/검색에서 목록이 정상 출력되는지 확인하세요.
+- `[##_article_rep_author_##]`(퍼머링크 작성자)는 팀블로그 전용이라 1인 블로그에서는 빈 값일 수 있습니다.

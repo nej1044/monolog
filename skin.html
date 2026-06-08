@@ -134,12 +134,6 @@
               <p>[##_desc_##]</p>
             </section>
 
-            <!-- 카테고리·태그·아카이브 제목 배너 (skin.js가 URL 기반으로 채움, JS 꺼지면 숨김) -->
-            <div class="list-banner" id="listBanner" hidden>
-              <span class="lb-kind"></span>
-              <h1 class="lb-title"></h1>
-            </div>
-
             <!-- ====== 공지사항 목록 (s_notice_rep) ====== -->
             <s_notice_rep>
               <div class="notice-item">
@@ -148,72 +142,66 @@
               </div>
             </s_notice_rep>
 
-            <!-- ====== 검색/리스트 결과 헤더 (s_list) ====== -->
-            <s_list>
-              <div class="searchList">
-                <h3>
-                  <span class="kw">'[##_list_conform_##]'</span> 검색 결과
-                  [##_list_count_##]건
-                </h3>
-                <p>[##_list_description_##]</p>
-              </div>
-            </s_list>
-
-            <!-- ====== 글 목록 (인덱스/카테고리/태그/검색) ====== -->
+            <!-- ====== 홈(index) 전용 글 목록 (s_index_article_rep) ====== -->
             <div class="post-list on-index">
               <s_index_article_rep>
                 <article class="post-item">
                   <div>
                     <s_article_rep_thumbnail>
-                      <a href="[##_article_rep_link_##]" class="pthumb"
-                        ><img
-                          src="[##_article_rep_thumbnail_url_##]"
-                          alt="[##_article_rep_title_##]"
-                      /></a>
+                      <a href="[##_article_rep_link_##]" class="pthumb"><img src="[##_article_rep_thumbnail_url_##]" alt="[##_article_rep_title_##]" /></a>
                     </s_article_rep_thumbnail>
-                    <a href="[##_article_rep_category_link_##]" class="cat"
-                      >[##_article_rep_category_##]</a
-                    >
-                    <h2>
-                      <a href="[##_article_rep_link_##]"
-                        >[##_article_rep_title_##]</a
-                      >
-                    </h2>
+                    <a href="[##_article_rep_category_link_##]" class="cat">[##_article_rep_category_##]</a>
+                    <h2><a href="[##_article_rep_link_##]">[##_article_rep_title_##]</a></h2>
                     <p class="excerpt">[##_article_rep_summary_##]</p>
                     <div class="meta">
                       <span class="mono">[##_article_rep_simple_date_##]</span>
                       <span class="dot"></span>
-                      <s_rp_count
-                        ><span
-                          >댓글 [##_article_rep_rp_cnt_##]</span
-                        ></s_rp_count
-                      >
+                      <s_rp_count><span>댓글 [##_article_rep_rp_cnt_##]</span></s_rp_count>
                     </div>
                   </div>
                 </article>
               </s_index_article_rep>
             </div>
 
+            <!-- ====== 카테고리/태그/검색/보관함 글 목록 (s_list) ====== -->
+            <s_list>
+              <div class="list-banner">
+                <span class="lb-kind">[##_list_count_##] POSTS</span>
+                <h2 class="lb-title">[##_list_conform_##]</h2>
+                <p class="lb-desc">[##_list_description_##]</p>
+              </div>
+              <div class="post-list">
+                <s_list_empty>
+                  <div class="list-empty">글이 없습니다.</div>
+                </s_list_empty>
+                <s_list_rep>
+                  <article class="post-item">
+                    <div>
+                      <s_list_rep_thumbnail>
+                        <a href="[##_list_rep_link_##]" class="pthumb"><img src="[##_list_rep_thumbnail_##]" alt="[##_list_rep_title_text_##]" /></a>
+                      </s_list_rep_thumbnail>
+                      <a href="[##_list_rep_category_link_##]" class="cat">[##_list_rep_category_##]</a>
+                      <h2><a href="[##_list_rep_link_##]">[##_list_rep_title_##]</a></h2>
+                      <p class="excerpt">[##_list_rep_summary_##]</p>
+                      <div class="meta">
+                        <span class="mono">[##_list_rep_regdate_##]</span>
+                        <span class="dot"></span>
+                        <span>댓글 [##_list_rep_rp_cnt_##]</span>
+                      </div>
+                    </div>
+                  </article>
+                </s_list_rep>
+              </div>
+            </s_list>
+
             <!-- ====== 페이징 (s_paging) ====== -->
             <s_paging>
               <div class="paging">
-                <s_paging_prev
-                  ><a href="[##_paging_prev_link_##]" class="prev"
-                    >‹ 이전</a
-                  ></s_paging_prev
-                >
+                <a [##_prev_page_##] class="prev [##_no_more_prev_##]">‹ 이전</a>
                 <s_paging_rep>
-                  <a
-                    href="[##_paging_rep_link_##]"
-                    class="[##_paging_rep_class_##]"
-                    >[##_paging_rep_no_##]</a
-                  >
+                  <a [##_paging_rep_link_##] class="num">[##_paging_rep_link_num_##]</a>
                 </s_paging_rep>
-                <s_paging_next
-                  ><a href="[##_paging_next_link_##]" class="next"
-                    >다음 ›</a
-                  ></s_paging_next
-                >
+                <a [##_next_page_##] class="next [##_no_more_next_##]">다음 ›</a>
               </div>
             </s_paging>
 
@@ -309,76 +297,8 @@
                 </div>
               </article>
 
-              <!-- ====== 댓글 (s_rp) ====== -->
-              <s_rp>
-                <div class="comments" id="comment">
-                  <h3 class="comments-title">
-                    댓글 <s_rp_count><em>[##_rp_count_##]</em></s_rp_count>
-                  </h3>
-                  <ul class="comment-list">
-                    <s_rp_rep>
-                      <li
-                        id="[##_rp_rep_id_##]"
-                        class="comment-item [##_rp_rep_class_##]"
-                      >
-                        <div class="comment-meta">
-                          <span class="comment-name">[##_rp_rep_name_##]</span>
-                          <span class="comment-date">[##_rp_rep_date_##]</span>
-                        </div>
-                        <div class="comment-body">[##_rp_rep_desc_##]</div>
-                        <div class="comment-reply">
-                          <a href="#" onclick="[##_rp_rep_onclick_##]">답글</a>
-                        </div>
-                      </li>
-                    </s_rp_rep>
-                  </ul>
-
-                  <s_rp_input_form>
-                    <div class="comment-form">
-                      <s_rp_guest>
-                        <div class="form-row">
-                          <input
-                            type="text"
-                            name="[##_rp_input_name_##]"
-                            placeholder="이름"
-                          />
-                          <input
-                            type="password"
-                            name="[##_rp_input_password_##]"
-                            placeholder="비밀번호"
-                          />
-                          <input
-                            type="text"
-                            name="[##_rp_input_homepage_##]"
-                            placeholder="홈페이지 (선택)"
-                          />
-                        </div>
-                      </s_rp_guest>
-                      <textarea
-                        name="[##_rp_input_comment_##]"
-                        placeholder="댓글을 입력하세요"
-                      ></textarea>
-                      <div class="form-actions">
-                        <s_rp_guest
-                          ><label class="secret"
-                            ><input
-                              type="checkbox"
-                              name="[##_rp_input_secret_##]"
-                            />
-                            비밀댓글</label
-                          ></s_rp_guest
-                        >
-                        <a
-                          href="#"
-                          class="btn-submit"
-                          onclick="[##_rp_input_button_##]"
-                          >댓글 등록</a
-                        >
-                      </div>
-                    </div>
-                  </s_rp_input_form>
-                </div>
-              </s_rp>
+              <!-- ====== 댓글 (기본 댓글 치환자 — 티스토리가 통째로 렌더링) ====== -->
+              <div class="comments" id="comment">[##_comment_group_##]</div>
             </s_permalink_article_rep>
           </div>
 
