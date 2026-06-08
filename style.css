@@ -1235,6 +1235,55 @@ img {
   margin-top: 4px;
 }
 
+/* 기본 댓글/방명록 위젯(티스토리 tt-* ) 다크/라이트 테마 보정 */
+.comments,
+.guestbook {
+  margin-top: 44px;
+}
+.comments input[type='text'],
+.comments input[type='password'],
+.comments textarea,
+.comments .tt-cmt,
+.guestbook input[type='text'],
+.guestbook input[type='password'],
+.guestbook textarea,
+.guestbook .tt-cmt {
+  background: var(--bg-soft) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
+  border-radius: 10px !important;
+  font-family: var(--font-sans) !important;
+}
+.comments .tt-cmt,
+.guestbook .tt-cmt {
+  min-height: 92px;
+  padding: 14px !important;
+}
+.comments .tt-thumbnail,
+.guestbook .tt-thumbnail {
+  border-radius: 50% !important;
+}
+.comments .tt-btn_register,
+.comments button[type='submit'],
+.guestbook .tt-btn_register,
+.guestbook button[type='submit'] {
+  background: var(--accent) !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  font-weight: 600 !important;
+}
+.comments .tt_num_g,
+.guestbook .tt_num_g {
+  color: var(--accent) !important;
+}
+.comments .tt-link-user,
+.comments .tt_txt_user,
+.guestbook .tt-link-user,
+.guestbook .tt_txt_user {
+  color: var(--text) !important;
+}
+
 /* notice */
 .notice-item {
   display: flex;
@@ -1282,15 +1331,15 @@ img {
   align-items: center;
   gap: 6px;
   margin: 40px 0 0;
+  flex-wrap: wrap;
 }
-/* 박스는 링크(a)와 현재페이지(strong)에만 — 티스토리가 각 항목을 span으로
-   한 번 더 감싸도 박스가 이중으로 겹치지 않도록 span 은 제외 */
-.paging a,
-.paging strong,
-.paging .selected {
+/* 박스(pill)는 .paging 의 '직계 자식'(이전/숫자/다음)에만 — 티스토리가
+   각 항목을 span 으로 한 번 더 감싸거나 a 를 중첩해도 박스가 겹치지 않음 */
+.paging > * {
   min-width: 38px;
   height: 38px;
   padding: 0 10px;
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1306,18 +1355,28 @@ img {
     color 0.15s,
     background 0.15s;
 }
-/* 래퍼 span 은 레이아웃만, 테두리/배경 없음 */
-.paging span {
-  display: inline-flex;
-  align-items: center;
+/* 항목 안에 중첩된 a/span 은 박스 없이 평탄화 (이중 박스 방지) */
+.paging > * * {
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  height: auto;
+  display: inline;
+  color: inherit;
+  font: inherit;
 }
-.paging a:hover {
+.paging > *:not(.selected):hover {
   border-color: var(--accent-border);
   color: var(--accent);
   background: var(--accent-soft);
 }
-.paging .selected,
-.paging strong {
+/* 현재 페이지 — 직계든 중첩(.selected/strong)이든 채워진 pill */
+.paging > .selected,
+.paging > strong,
+.paging > *:has(.selected),
+.paging > *:has(strong) {
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
