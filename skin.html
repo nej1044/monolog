@@ -137,8 +137,8 @@
                   [##_var_eyebrow_##]
                 </div></s_if_var_eyebrow
               >
-              <h1>[##_title_##]</h1>
-              <p>[##_desc_##]</p>
+              <h1><s_if_var_heroTitle>[##_var_heroTitle_##]</s_if_var_heroTitle><s_not_var_heroTitle>[##_title_##]</s_not_var_heroTitle></h1>
+              <p><s_if_var_heroDesc>[##_var_heroDesc_##]</s_if_var_heroDesc><s_not_var_heroDesc>[##_desc_##]</s_not_var_heroDesc></p>
             </section>
 
             <!-- ====== 공지사항 목록 (s_notice_rep) ====== -->
