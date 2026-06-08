@@ -48,7 +48,6 @@
             <a href="[##_blog_link_##]">홈</a>
             <a href="[##_taglog_link_##]">태그</a>
             <a href="[##_guestbook_link_##]">방명록</a>
-            <a href="[##_rss_url_##]">RSS</a>
           </nav>
           <div class="header-tools">
             <form
@@ -307,6 +306,32 @@
               <!-- ====== 댓글 (기본 댓글 치환자 — 티스토리가 통째로 렌더링) ====== -->
               <div class="comments" id="comment">[##_comment_group_##]</div>
             </s_permalink_article_rep>
+
+            <!-- ====== 태그 클라우드 (/tag 페이지) ====== -->
+            <s_tag>
+              <div class="taglog">
+                <div class="list-banner">
+                  <span class="lb-kind">TAGS</span>
+                  <h2 class="lb-title">태그</h2>
+                </div>
+                <div class="tag-cloud">
+                  <s_tag_rep>
+                    <a href="[##_tag_link_##]" class="tag-chip [##_tag_class_##]">[##_tag_name_##]</a>
+                  </s_tag_rep>
+                </div>
+              </div>
+            </s_tag>
+
+            <!-- ====== 방명록 (기본 방명록 치환자) ====== -->
+            <s_guest>
+              <div class="guestbook">
+                <div class="list-banner">
+                  <span class="lb-kind">GUESTBOOK</span>
+                  <h2 class="lb-title">방명록</h2>
+                </div>
+                [##_guestbook_group_##]
+              </div>
+            </s_guest>
           </div>
 
           <!-- ===================== SIDEBAR (목록계열 노출) ===================== -->
@@ -409,7 +434,7 @@
         <div class="container row">
           <span class="mono">[##_title_##]</span>
           <span>© [##_blogger_##]</span>
-          <span style="margin-left: auto" class="mono">powered by Tistory</span>
+          <span class="skin-credit mono">Monolog · Designed by <a href="https://github.com/nej1044" target="_blank" rel="noopener">nej1044</a> · v1.0.0</span>
         </div>
       </footer>
     </s_t3>
