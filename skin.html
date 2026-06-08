@@ -25,12 +25,8 @@
     <!-- 스킨 설정의 '강조 색상'으로 --accent 덮어쓰기 (나머지 톤은 color-mix로 자동 계산) -->
     <s_if_var_accentColor>
       <style>
-        :root {
-          --accent: [##_var_accentColor_##];
-        }
-        [data-theme='dark'] {
-          --accent: color-mix(in srgb, [##_var_accentColor_##], #fff 28%);
-        }
+        :root { --accent: [##_var_accentColor_##]; }
+        [data-theme="dark"] { --accent: color-mix(in srgb, [##_var_accentColor_##], #fff 28%); }
       </style>
     </s_if_var_accentColor>
   </head>
@@ -45,15 +41,7 @@
       <header class="site-header">
         <div class="container bar">
           <a href="[##_blog_link_##]" class="brand">
-            <span class="logo"
-              ><s_if_var_logoImage
-                ><img
-                  src="[##_var_logoImage_##]"
-                  alt="[##_title_##]" /></s_if_var_logoImage
-              ><s_not_var_logoImage
-                >[##_var_logoText_##]</s_not_var_logoImage
-              ></span
-            >
+            <span class="logo"><s_if_var_logoImage><img src="[##_var_logoImage_##]" alt="[##_title_##]" /></s_if_var_logoImage><s_not_var_logoImage>[##_var_logoText_##]</s_not_var_logoImage></span>
             <span>[##_title_##]</span>
           </a>
           <nav class="nav">
@@ -148,14 +136,8 @@
                   [##_var_eyebrow_##]
                 </div></s_if_var_eyebrow
               >
-              <h1>
-                <s_if_var_heroTitle>[##_var_heroTitle_##]</s_if_var_heroTitle
-                ><s_not_var_heroTitle>[##_title_##]</s_not_var_heroTitle>
-              </h1>
-              <p>
-                <s_if_var_heroDesc>[##_var_heroDesc_##]</s_if_var_heroDesc
-                ><s_not_var_heroDesc>[##_desc_##]</s_not_var_heroDesc>
-              </p>
+              <h1><s_if_var_heroTitle>[##_var_heroTitle_##]</s_if_var_heroTitle><s_not_var_heroTitle>[##_title_##]</s_not_var_heroTitle></h1>
+              <p><s_if_var_heroDesc>[##_var_heroDesc_##]</s_if_var_heroDesc><s_not_var_heroDesc>[##_desc_##]</s_not_var_heroDesc></p>
             </section>
 
             <!-- ====== 공지사항 목록 (s_notice_rep) ====== -->
@@ -166,9 +148,28 @@
               </div>
             </s_notice_rep>
 
-            <!-- 홈/카테고리/태그/검색/보관함 글 목록 — s_list 가 모두 처리
-                 (hELLO 구조: standalone s_index_article_rep 미사용) -->
-            <!-- ====== 글 목록 (s_list) ====== -->
+            <!-- ====== 홈(index) 전용 글 목록 (s_index_article_rep) ====== -->
+            <div class="post-list on-index">
+              <s_index_article_rep>
+                <article class="post-item">
+                  <div>
+                    <s_article_rep_thumbnail>
+                      <a href="[##_article_rep_link_##]" class="pthumb"><img src="[##_article_rep_thumbnail_url_##]" alt="[##_article_rep_title_##]" /></a>
+                    </s_article_rep_thumbnail>
+                    <a href="[##_article_rep_category_link_##]" class="cat">[##_article_rep_category_##]</a>
+                    <h2><a href="[##_article_rep_link_##]">[##_article_rep_title_##]</a></h2>
+                    <p class="excerpt">[##_article_rep_summary_##]</p>
+                    <div class="meta">
+                      <span class="mono">[##_article_rep_simple_date_##]</span>
+                      <span class="dot"></span>
+                      <s_rp_count><span>댓글 [##_article_rep_rp_cnt_##]</span></s_rp_count>
+                    </div>
+                  </div>
+                </article>
+              </s_index_article_rep>
+            </div>
+
+            <!-- ====== 카테고리/태그/검색/보관함 글 목록 (s_list) ====== -->
             <s_list>
               <div class="list-banner">
                 <span class="lb-kind">[##_list_count_##] POSTS</span>
@@ -183,20 +184,10 @@
                   <article class="post-item">
                     <div>
                       <s_list_rep_thumbnail>
-                        <a href="[##_list_rep_link_##]" class="pthumb"
-                          ><img
-                            src="[##_list_rep_thumbnail_##]"
-                            alt="[##_list_rep_title_text_##]"
-                        /></a>
+                        <a href="[##_list_rep_link_##]" class="pthumb"><img src="[##_list_rep_thumbnail_##]" alt="[##_list_rep_title_text_##]" /></a>
                       </s_list_rep_thumbnail>
-                      <a href="[##_list_rep_category_link_##]" class="cat"
-                        >[##_list_rep_category_##]</a
-                      >
-                      <h2>
-                        <a href="[##_list_rep_link_##]"
-                          >[##_list_rep_title_##]</a
-                        >
-                      </h2>
+                      <a href="[##_list_rep_category_link_##]" class="cat">[##_list_rep_category_##]</a>
+                      <h2><a href="[##_list_rep_link_##]">[##_list_rep_title_##]</a></h2>
                       <p class="excerpt">[##_list_rep_summary_##]</p>
                       <div class="meta">
                         <span class="mono">[##_list_rep_regdate_##]</span>
@@ -212,117 +203,109 @@
             <!-- ====== 페이징 (s_paging) ====== -->
             <s_paging>
               <div class="paging">
-                <a [##_prev_page_##] class="prev [##_no_more_prev_##]"
-                  >‹ 이전</a
-                >
+                <a [##_prev_page_##] class="prev [##_no_more_prev_##]">‹ 이전</a>
                 <s_paging_rep>
-                  <a [##_paging_rep_link_##] class="num"
-                    >[##_paging_rep_link_num_##]</a
-                  >
+                  <a [##_paging_rep_link_##] class="num">[##_paging_rep_link_num_##]</a>
                 </s_paging_rep>
-                <a [##_next_page_##] class="next [##_no_more_next_##]"
-                  >다음 ›</a
-                >
+                <a [##_next_page_##] class="next [##_no_more_next_##]">다음 ›</a>
               </div>
             </s_paging>
 
-            <!-- ====== 글 본문 (퍼머링크) — s_article_rep 컨테이너 필수 (공식문서/hELLO 구조) ====== -->
-            <s_article_rep>
-              <s_permalink_article_rep>
-                <article class="post">
-                  <div class="article-head">
-                    <div class="breadcrumb">
-                      <a href="[##_blog_link_##]">home</a
-                      ><span class="sep">/</span>
-                      <a href="[##_article_rep_category_link_##]"
-                        >[##_article_rep_category_##]</a
-                      >
-                    </div>
-                    <h1>[##_article_rep_title_##]</h1>
-                    <div class="article-meta">
-                      <span class="author"
-                        ><span class="a-ava">[##_article_rep_author_##]</span>
-                        [##_article_rep_author_##]</span
-                      >
-                      <span class="dot"></span>
-                      <span class="mono">[##_article_rep_date_##]</span>
-                    </div>
+            <!-- ====== 글 본문 (퍼머링크 전용) ====== -->
+            <s_permalink_article_rep>
+              <article class="post">
+                <div class="article-head">
+                  <div class="breadcrumb">
+                    <a href="[##_blog_link_##]">home</a
+                    ><span class="sep">/</span>
+                    <a href="[##_article_rep_category_link_##]"
+                      >[##_article_rep_category_##]</a
+                    >
                   </div>
-
-                  <!-- 글 관리 (관리자에게만 노출) -->
-                  <s_ad_div>
-                    <div class="admin-menu">
-                      <a href="[##_s_ad_m_link_##]">수정</a>
-                      <a href="#" onclick="[##_s_ad_d_onclick_##]">삭제</a>
-                      <a href="#" onclick="[##_s_ad_s2_onclick_##]"
-                        >[##_s_ad_s2_label_##]</a
-                      >
-                    </div>
-                  </s_ad_div>
-
-                  <div class="article-body" id="articleBody">
-                    [##_article_rep_desc_##]
+                  <h1>[##_article_rep_title_##]</h1>
+                  <div class="article-meta">
+                    <span class="author"
+                      ><span class="a-ava">[##_article_rep_author_##]</span>
+                      [##_article_rep_author_##]</span
+                    >
+                    <span class="dot"></span>
+                    <span class="mono">[##_article_rep_date_##]</span>
                   </div>
+                </div>
 
-                  <!-- 태그 -->
-                  <s_tag_label>
-                    <div class="tag-label">
-                      <span class="tag-lead">// tags</span>
-                      [##_tag_label_rep_##]
-                    </div>
-                  </s_tag_label>
-
-                  <!-- 카테고리의 다른 글 -->
-                  <s_article_related>
-                    <div class="related">
-                      <div class="rel-title">
-                        // '[##_article_rep_category_##]' 카테고리의 다른 글
-                      </div>
-                      <ul>
-                        <s_article_related_rep>
-                          <li class="[##_article_related_rep_type_##]">
-                            <a href="[##_article_related_rep_link_##]">
-                              <s_article_related_rep_thumbnail>
-                                <span class="thumb_related"
-                                  ><img
-                                    src="[##_article_related_rep_thumbnail_link_##]"
-                                    alt=""
-                                /></span>
-                              </s_article_related_rep_thumbnail>
-                              <span class="txt_related"
-                                >[##_article_related_rep_title_##]<span
-                                  class="date_related"
-                                  >[##_article_related_rep_date_##]</span
-                                ></span
-                              >
-                            </a>
-                          </li>
-                        </s_article_related_rep>
-                      </ul>
-                    </div>
-                  </s_article_related>
-
-                  <!-- 이전 / 다음 글 -->
-                  <div class="prevnext">
-                    <s_article_prev>
-                      <a href="[##_article_prev_link_##]" class="pn-card prev">
-                        <div class="dir">← 이전 글</div>
-                        <div class="t">[##_article_prev_title_##]</div>
-                      </a>
-                    </s_article_prev>
-                    <s_article_next>
-                      <a href="[##_article_next_link_##]" class="pn-card next">
-                        <div class="dir">다음 글 →</div>
-                        <div class="t">[##_article_next_title_##]</div>
-                      </a>
-                    </s_article_next>
+                <!-- 글 관리 (관리자에게만 노출) -->
+                <s_ad_div>
+                  <div class="admin-menu">
+                    <a href="[##_s_ad_m_link_##]">수정</a>
+                    <a href="#" onclick="[##_s_ad_d_onclick_##]">삭제</a>
+                    <a href="#" onclick="[##_s_ad_s2_onclick_##]"
+                      >[##_s_ad_s2_label_##]</a
+                    >
                   </div>
-                </article>
+                </s_ad_div>
 
-                <!-- ====== 댓글 (기본 댓글 치환자 — 티스토리가 통째로 렌더링) ====== -->
-                <div class="comments" id="comment">[##_comment_group_##]</div>
-              </s_permalink_article_rep>
-            </s_article_rep>
+                <div class="article-body" id="articleBody">
+                  [##_article_rep_desc_##]
+                </div>
+
+                <!-- 태그 -->
+                <s_tag_label>
+                  <div class="tag-label">
+                    <span class="tag-lead">// tags</span>
+                    [##_tag_label_rep_##]
+                  </div>
+                </s_tag_label>
+
+                <!-- 카테고리의 다른 글 -->
+                <s_article_related>
+                  <div class="related">
+                    <div class="rel-title">
+                      // '[##_article_rep_category_##]' 카테고리의 다른 글
+                    </div>
+                    <ul>
+                      <s_article_related_rep>
+                        <li class="[##_article_related_rep_type_##]">
+                          <a href="[##_article_related_rep_link_##]">
+                            <s_article_related_rep_thumbnail>
+                              <span class="thumb_related"
+                                ><img
+                                  src="[##_article_related_rep_thumbnail_link_##]"
+                                  alt=""
+                              /></span>
+                            </s_article_related_rep_thumbnail>
+                            <span class="txt_related"
+                              >[##_article_related_rep_title_##]<span
+                                class="date_related"
+                                >[##_article_related_rep_date_##]</span
+                              ></span
+                            >
+                          </a>
+                        </li>
+                      </s_article_related_rep>
+                    </ul>
+                  </div>
+                </s_article_related>
+
+                <!-- 이전 / 다음 글 -->
+                <div class="prevnext">
+                  <s_article_prev>
+                    <a href="[##_article_prev_link_##]" class="pn-card prev">
+                      <div class="dir">← 이전 글</div>
+                      <div class="t">[##_article_prev_title_##]</div>
+                    </a>
+                  </s_article_prev>
+                  <s_article_next>
+                    <a href="[##_article_next_link_##]" class="pn-card next">
+                      <div class="dir">다음 글 →</div>
+                      <div class="t">[##_article_next_title_##]</div>
+                    </a>
+                  </s_article_next>
+                </div>
+              </article>
+
+              <!-- ====== 댓글 (기본 댓글 치환자 — 티스토리가 통째로 렌더링) ====== -->
+              <div class="comments" id="comment">[##_comment_group_##]</div>
+            </s_permalink_article_rep>
 
             <!-- ====== 태그 클라우드 (/tag 페이지) ====== -->
             <s_tag>
@@ -333,11 +316,7 @@
                 </div>
                 <div class="tag-cloud">
                   <s_tag_rep>
-                    <a
-                      href="[##_tag_link_##]"
-                      class="tag-chip [##_tag_class_##]"
-                      >[##_tag_name_##]</a
-                    >
+                    <a href="[##_tag_link_##]" class="tag-chip [##_tag_class_##]">[##_tag_name_##]</a>
                   </s_tag_rep>
                 </div>
               </div>
@@ -358,24 +337,9 @@
           <!-- ===================== SIDEBAR (목록계열 노출) ===================== -->
           <aside class="site-sidebar sidebar">
             <div class="profile-card">
-              <div class="ava">
-                <s_if_var_logoImage
-                  ><img
-                    src="[##_var_logoImage_##]"
-                    alt="[##_blogger_##]" /></s_if_var_logoImage
-                ><s_not_var_logoImage
-                  ><img
-                    src="[##_image_##]"
-                    alt="[##_blogger_##]"
-                    onerror="this.outerHTML = '[##_var_logoText_##]'"
-                /></s_not_var_logoImage>
-              </div>
+              <div class="ava"><s_if_var_logoImage><img src="[##_var_logoImage_##]" alt="[##_blogger_##]" /></s_if_var_logoImage><s_not_var_logoImage><img src="[##_image_##]" alt="[##_blogger_##]" onerror="this.outerHTML='[##_var_logoText_##]'" /></s_not_var_logoImage></div>
               <div class="name">[##_blogger_##]</div>
-              <s_if_var_profileRole
-                ><div class="role">
-                  [##_var_profileRole_##]
-                </div></s_if_var_profileRole
-              >
+              <s_if_var_profileRole><div class="role">[##_var_profileRole_##]</div></s_if_var_profileRole>
               <div class="bio">[##_desc_##]</div>
               <div class="socials">
                 <a href="[##_rss_url_##]" aria-label="rss"
@@ -470,13 +434,7 @@
         <div class="container row">
           <span class="mono">[##_title_##]</span>
           <span>© [##_blogger_##]</span>
-          <span class="skin-credit mono"
-            >Monolog · Designed by
-            <a href="https://github.com/nej1044" target="_blank" rel="noopener"
-              >nej1044</a
-            >
-            · v1.0.0</span
-          >
+          <span class="skin-credit mono">Monolog · Designed by <a href="https://github.com/nej1044" target="_blank" rel="noopener">nej1044</a> · v1.0.0</span>
         </div>
       </footer>
     </s_t3>
