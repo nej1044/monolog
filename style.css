@@ -350,9 +350,7 @@ img {
   flex-direction: column;
 }
 .post-item {
-  display: grid;
-  grid-template-columns: 64px 1fr;
-  gap: 22px;
+  display: block;
   padding: 26px 0;
   border-bottom: 1px solid var(--border);
   transition: opacity 0.15s;
@@ -1149,6 +1147,10 @@ img {
 }
 #tt-body-index .blog-hero {
   display: block;
+}
+/* 홈에서는 hero 가 인사하므로, s_list 목록 헤더(중복)는 숨김 */
+#tt-body-index .list-banner {
+  display: none;
 }
 
 /* 카테고리/태그/검색/보관함 목록 헤더 (s_list 의 list_conform/count/description) */
