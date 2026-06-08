@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<skin>
+    <information>
+        <name>ROOT_LOG</name>
+        <version>1.0.0</version>
+        <description>백엔드·인프라·분산 시스템 기술블로그용 미니멀 스킨. 라이트/다크 토글, 코드블록, 자동 목차(TOC), 읽기 진행률 지원.</description>
+        <author>yuseong</author>
+        <authorlink></authorlink>
+        <license>CC BY-NC 4.0</license>
+    </information>
+    <default>
+        <recentEntries>5</recentEntries>
+        <recentComments>5</recentComments>
+        <recentTrackbacks>0</recentTrackbacks>
+        <commentEmoticon>0</commentEmoticon>
+        <tagInPost>1</tagInPost>
+        <printItemContent>1</printItemContent>
+        <printGuestbookLink>1</printGuestbookLink>
+        <printTagLabel>1</printTagLabel>
+        <printOnTagListById>0</printOnTagListById>
+        <listingType>2</listingType>
+    </default>
+    <variables>
+    </variables>
+</skin>
