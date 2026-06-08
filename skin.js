@@ -88,6 +88,38 @@
     }
   }
 
+  // ---- list banner: 카테고리/태그/아카이브 제목 (URL 기반) ----
+  var banner = document.getElementById('listBanner');
+  if (banner) {
+    var pageId = document.body.id || '';
+    var path = location.pathname;
+    try {
+      path = decodeURIComponent(path);
+    } catch (e) {}
+    path = path.replace(/\/+$/, '');
+    var kind = '',
+      title = '',
+      m;
+    if (pageId === 'tt-body-category') {
+      kind = 'CATEGORY';
+      m = path.match(/^\/category\/(.+)$/);
+      title = m ? m[1].split('/').join(' › ') : '전체 글';
+    } else if (pageId === 'tt-body-tag') {
+      kind = 'TAG';
+      m = path.match(/^\/tag\/([^/]+)/);
+      title = m ? '#' + m[1] : '태그';
+    } else if (pageId === 'tt-body-archive') {
+      kind = 'ARCHIVE';
+      m = path.match(/^\/archive\/(.+)$/);
+      title = m ? m[1] : '전체 보기';
+    }
+    if (kind) {
+      banner.querySelector('.lb-kind').textContent = kind;
+      banner.querySelector('.lb-title').textContent = title;
+      banner.hidden = false;
+    }
+  }
+
   // ---- code block copy buttons (Tistory <pre> 자동 보강) ----
   document.querySelectorAll('.article-body pre').forEach(function (pre) {
     if (pre.querySelector('.cb-copy')) return;

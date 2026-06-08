@@ -418,6 +418,17 @@ img { max-width: 100%; display: block; }
 .searchList h3 .kw { color: var(--accent); }
 .searchList p { color: var(--text-2); font-size: 14px; margin: 0; }
 
+/* 카테고리/태그/아카이브 제목 배너 */
+.list-banner { padding: 24px 0 28px; border-bottom: 1px solid var(--border); margin-bottom: 36px; }
+.list-banner[hidden] { display: none; }
+.list-banner .lb-kind {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.12em;
+  color: var(--accent); margin-bottom: 10px;
+}
+.list-banner .lb-kind::before { content: ""; width: 18px; height: 1.5px; background: var(--accent); }
+.list-banner .lb-title { font-size: 30px; line-height: 1.2; letter-spacing: -0.03em; margin: 0; font-weight: 800; }
+
 /* notice */
 .notice-item { display: flex; align-items: center; gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--border); }
 .notice-item .pin { font-family: var(--font-mono); font-size: 11px; color: var(--accent); border: 1px solid var(--accent-border); border-radius: 6px; padding: 1px 7px; }

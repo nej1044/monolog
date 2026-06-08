@@ -59,8 +59,12 @@ tistory-skin-upload/
 `<body id="[##_body_id_##]">` 가 페이지마다 다른 id(`tt-body-index`, `tt-body-page`, `tt-body-category`…)를 받습니다.
 CSS 가 이 id 로 분기합니다:
 
-- **목록 계열**(index/category/tag/search): 인트로 hero + 글 목록 + 사이드바
+- **홈**(index): 인트로 hero(키워드/제목/설명) + 글 목록 + 사이드바
+- **카테고리/태그/아카이브**(category/tag/archive): skin.js 가 URL에서 현재 이름을 읽어 제목 배너를 표시 + 글 목록 + 사이드바
+- **검색**(search): `<s_list>` "검색 결과 N건" 헤더 + 글 목록 + 사이드바
 - **글 화면**(page): 사이드바 숨김, 본문 가운데 정렬, skin.js 가 본문 `h2/h3` 로 우측 TOC 자동 생성
+
+> 카테고리/태그 배너는 티스토리에 "현재 카테고리 이름" 치환자가 없어, skin.js 가 주소(`/category/...`, `/tag/...`)에서 이름을 읽어 채웁니다. JS가 꺼져 있으면 배너는 표시되지 않고 글 목록만 보입니다.
 
 ## 미리보기
 
