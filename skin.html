@@ -22,6 +22,13 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" type="text/css" href="./style.css" />
+    <!-- 스킨 설정의 '강조 색상'으로 --accent 덮어쓰기 (나머지 톤은 color-mix로 자동 계산) -->
+    <s_if_var_accentColor>
+      <style>
+        :root { --accent: [##_var_accentColor_##]; }
+        [data-theme="dark"] { --accent: color-mix(in srgb, [##_var_accentColor_##], #fff 28%); }
+      </style>
+    </s_if_var_accentColor>
   </head>
   <body id="[##_body_id_##]">
     <s_t3>

@@ -50,6 +50,13 @@
                 <type>STRING</type>
                 <default>tech blog</default>
             </variable>
+            <variable>
+                <name>accentColor</name>
+                <label>강조 색상</label>
+                <description>링크·버튼·하이라이트에 쓰이는 포인트 색입니다. 기본값은 그린. 다크 모드용 밝은 색은 자동 계산됩니다.</description>
+                <type>COLOR</type>
+                <default>#1d8a4d</default>
+            </variable>
         </variablegroup>
     </variables>
 </skin>
