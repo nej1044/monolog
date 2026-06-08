@@ -891,20 +891,28 @@ img {
   font-size: 11.5px;
   color: var(--text-3);
   cursor: pointer;
-  padding: 3px 8px;
+  padding: 3px 9px;
   border-radius: 6px;
+  background: transparent;
+  border: 1px solid var(--code-border);
   transition:
     background 0.15s,
-    color 0.15s;
+    color 0.15s,
+    border-color 0.15s;
 }
 .code-block .cb-copy:hover {
-  background: var(--bg-soft);
+  background: var(--accent-soft);
   color: var(--text);
+  border-color: var(--accent-border);
 }
-.code-block pre {
+.code-block pre,
+.article-body .code-block pre {
   margin: 0;
   padding: 16px 18px;
   overflow-x: auto;
+  border: none;
+  border-radius: 0;
+  background: transparent;
 }
 .code-block code {
   font-family: var(--font-mono);
@@ -944,6 +952,67 @@ img {
 }
 .tok-type {
   color: var(--sx-type);
+}
+
+/* ── 티스토리 코드블록(JS로 .code-block 래핑됨)을 디자인에 맞게 강제 ──
+   티스토리 하이라이터가 pre/code 에 흰 배경을 inline 으로 넣으므로 !important 로 제거.
+   배경을 투명으로 만들어 .code-block 의 --code-bg(테마 적응)가 비치게 함.
+   토큰 색은 하이라이터(highlight.js/prism) 클래스를 스킨 --sx-* 팔레트로 매핑 */
+#articleBody .code-block pre,
+#articleBody .code-block pre code,
+#articleBody .code-block .hljs,
+#articleBody .code-block pre [class*='language-'] {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#articleBody .code-block pre,
+#articleBody .code-block pre code,
+#articleBody .code-block .hljs {
+  color: var(--text) !important;
+}
+#articleBody .code-block .hljs-keyword,
+#articleBody .code-block .hljs-built_in,
+#articleBody .code-block .hljs-literal,
+#articleBody .code-block .token.keyword,
+#articleBody .code-block .token.boolean {
+  color: var(--sx-kw) !important;
+}
+#articleBody .code-block .hljs-title,
+#articleBody .code-block .hljs-function .hljs-title,
+#articleBody .code-block .token.function {
+  color: var(--sx-fn) !important;
+}
+#articleBody .code-block .hljs-string,
+#articleBody .code-block .hljs-attr,
+#articleBody .code-block .hljs-meta-string,
+#articleBody .code-block .token.string,
+#articleBody .code-block .token.attr-value {
+  color: var(--sx-str) !important;
+}
+#articleBody .code-block .hljs-number,
+#articleBody .code-block .token.number {
+  color: var(--sx-num) !important;
+}
+#articleBody .code-block .hljs-comment,
+#articleBody .code-block .token.comment {
+  color: var(--sx-com) !important;
+  font-style: italic;
+}
+#articleBody .code-block .hljs-type,
+#articleBody .code-block .hljs-class .hljs-title,
+#articleBody .code-block .token.class-name {
+  color: var(--sx-type) !important;
+}
+#articleBody .code-block .hljs-tag,
+#articleBody .code-block .hljs-name,
+#articleBody .code-block .hljs-variable,
+#articleBody .code-block .token.tag,
+#articleBody .code-block .token.attr-name {
+  color: var(--sx-var) !important;
+}
+#articleBody .code-block .token.punctuation,
+#articleBody .code-block .token.operator {
+  color: var(--sx-punc) !important;
 }
 
 /* TOC */
@@ -1424,13 +1493,42 @@ img {
   text-decoration-color: var(--accent-border);
   text-underline-offset: 3px;
 }
-.article-body blockquote {
-  border-left: 3px solid var(--accent);
-  background: var(--accent-soft);
-  border-radius: 0 8px 8px 0;
-  padding: 14px 18px;
-  margin: 1.4em 0;
-  color: var(--text-2);
+/* 인용구: 티스토리 에디터의 큰따옴표(style2)·라인(style3)을 모두 박스로 통일.
+   #articleBody(id) 선택자로 specificity 를 올려 티스토리 기본 content CSS 를 확실히 덮어씀 */
+#articleBody blockquote,
+#articleBody blockquote[data-ke-style="style1"],
+#articleBody blockquote[data-ke-style="style2"],
+#articleBody blockquote[data-ke-style="style3"] {
+  text-align: left !important;
+  border: none !important;
+  border-left: 3px solid var(--accent) !important;
+  background: var(--accent-soft) !important;
+  border-radius: 0 8px 8px 0 !important;
+  padding: 14px 18px !important;
+  margin: 1.4em 0 !important;
+  color: var(--text) !important;
+  font-size: inherit !important;
+  font-style: normal !important;
+  quotes: none !important;
+}
+#articleBody blockquote * {
+  color: var(--text) !important;
+}
+/* 큰따옴표 기호(::before/::after)를 모든 변형에서 제거 */
+#articleBody blockquote::before,
+#articleBody blockquote::after,
+#articleBody blockquote[data-ke-style="style1"]::before,
+#articleBody blockquote[data-ke-style="style1"]::after,
+#articleBody blockquote[data-ke-style="style2"]::before,
+#articleBody blockquote[data-ke-style="style2"]::after,
+#articleBody blockquote[data-ke-style="style3"]::before,
+#articleBody blockquote[data-ke-style="style3"]::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+}
+#articleBody blockquote p:last-child {
+  margin-bottom: 0;
 }
 .article-body pre {
   background: var(--code-bg);

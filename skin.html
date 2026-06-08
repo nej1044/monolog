@@ -212,22 +212,21 @@
             </s_paging>
 
             <!-- ====== 글 본문 (퍼머링크 전용) ====== -->
+            <!-- s_permalink_article_rep 는 반드시 s_article_rep 안에 있어야 렌더됨 (공식 theme-ray 구조) -->
+            <s_article_rep>
             <s_permalink_article_rep>
               <article class="post">
                 <div class="article-head">
                   <div class="breadcrumb">
                     <a href="[##_blog_link_##]">home</a
                     ><span class="sep">/</span>
-                    <a href="[##_article_rep_category_link_##]"
+                    <a class="crumb-cat" href="[##_article_rep_category_link_##]"
                       >[##_article_rep_category_##]</a
                     >
                   </div>
                   <h1>[##_article_rep_title_##]</h1>
                   <div class="article-meta">
-                    <span class="author"
-                      ><span class="a-ava">[##_article_rep_author_##]</span>
-                      [##_article_rep_author_##]</span
-                    >
+                    <span class="author">[##_article_rep_author_##]</span>
                     <span class="dot"></span>
                     <span class="mono">[##_article_rep_date_##]</span>
                   </div>
@@ -306,6 +305,7 @@
               <!-- ====== 댓글 (기본 댓글 치환자 — 티스토리가 통째로 렌더링) ====== -->
               <div class="comments" id="comment">[##_comment_group_##]</div>
             </s_permalink_article_rep>
+            </s_article_rep>
 
             <!-- ====== 태그 클라우드 (/tag 페이지) ====== -->
             <s_tag>

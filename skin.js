@@ -39,6 +39,43 @@
     prog();
   }
 
+  // ---- breadcrumb: 다단계 카테고리(예: Engineering/Mobile)를 단계별 링크로 분리 ----
+  var crumbCat = document.querySelector('.breadcrumb .crumb-cat');
+  if (crumbCat) {
+    var names = crumbCat.textContent
+      .split('/')
+      .map(function (s) {
+        return s.trim();
+      })
+      .filter(Boolean);
+    var href = crumbCat.getAttribute('href') || '';
+    var key = '/category/';
+    var at = href.indexOf(key);
+    if (names.length > 1 && at !== -1) {
+      var base = href.slice(0, at + key.length);
+      var segs = href
+        .slice(at + key.length)
+        .replace(/\/+$/, '')
+        .split('/');
+      if (segs.length === names.length) {
+        var parent = crumbCat.parentNode;
+        for (var ci = 0; ci < names.length; ci++) {
+          if (ci > 0) {
+            var sep = document.createElement('span');
+            sep.className = 'sep';
+            sep.textContent = '/';
+            parent.insertBefore(sep, crumbCat);
+          }
+          var a = document.createElement('a');
+          a.href = base + segs.slice(0, ci + 1).join('/');
+          a.textContent = names[ci];
+          parent.insertBefore(a, crumbCat);
+        }
+        parent.removeChild(crumbCat);
+      }
+    }
+  }
+
   // ---- auto TOC from article headings ----
   var body = document.getElementById('articleBody');
   if (body) {
@@ -88,24 +125,41 @@
     }
   }
 
-  // ---- code block copy buttons (Tistory <pre> 자동 보강) ----
+  // ---- code blocks: 티스토리 <pre> 를 .code-block(헤더·신호등 점·copy) 구조로 감싸기 ----
   document.querySelectorAll('.article-body pre').forEach(function (pre) {
-    if (pre.querySelector('.cb-copy')) return;
+    if (pre.closest('.code-block')) return; // 이미 처리됨
+
+    // 언어 추출 (code.language-xxx / hljs language-xxx → 라벨로 표시)
+    var code = pre.querySelector('code') || pre;
+    var lang = '';
+    var m = (code.className || '').match(/language-([\w+#-]+)/i);
+    if (m) lang = m[1];
+
+    var wrap = document.createElement('div');
+    wrap.className = 'code-block';
+
+    var head = document.createElement('div');
+    head.className = 'cb-head';
+    head.innerHTML =
+      '<span class="cb-dots"><span></span><span></span><span></span></span>' +
+      (lang ? '<span class="cb-lang">' + lang + '</span>' : '');
+
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'cb-copy';
     btn.textContent = 'copy';
-    btn.style.cssText =
-      'position:absolute;top:8px;right:10px;font-family:var(--font-mono);font-size:11px;color:var(--text-3);background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:3px 8px;cursor:pointer';
-    pre.style.position = 'relative';
     btn.addEventListener('click', function () {
-      var code = pre.querySelector('code') || pre;
-      if (navigator.clipboard) navigator.clipboard.writeText(code.innerText);
+      var src = pre.querySelector('code') || pre;
+      if (navigator.clipboard) navigator.clipboard.writeText(src.innerText);
       btn.textContent = '✓ copied';
       setTimeout(function () {
         btn.textContent = 'copy';
       }, 1400);
     });
-    pre.appendChild(btn);
+    head.appendChild(btn);
+
+    pre.parentNode.insertBefore(wrap, pre);
+    wrap.appendChild(head);
+    wrap.appendChild(pre); // pre 를 wrap 안으로 이동
   });
 })();
