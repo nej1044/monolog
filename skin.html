@@ -1,273 +1,485 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko" data-theme="light">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>[##_page_title_##]</title>
-<meta name="description" content="[##_desc_##]">
-<link rel="alternate" type="application/rss+xml" title="[##_title_##]" href="[##_rss_url_##]">
-<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" type="text/css" href="./style.css">
-</head>
-<body id="[##_body_id_##]">
-<s_t3>
-
-  <!-- reading progress (CSS shows it only on permalink) -->
-  <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
-
-  <!-- ===================== HEADER (공통) ===================== -->
-  <header class="site-header">
-    <div class="container bar">
-      <a href="[##_blog_link_##]" class="brand">
-        <span class="logo">R</span>
-        <span>[##_title_##]</span>
-      </a>
-      <nav class="nav">
-        <a href="[##_blog_link_##]">홈</a>
-        <a href="[##_taglog_link_##]">태그</a>
-        <a href="[##_guestbook_link_##]">방명록</a>
-        <a href="[##_rss_url_##]">RSS</a>
-      </nav>
-      <div class="header-tools">
-        <form class="search-mini" onsubmit="location.href='[##_blog_link_##]/search/'+encodeURIComponent(this.kw.value);return false;">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-          <input name="kw" class="ph" placeholder="검색…" style="border:none;background:transparent;outline:none;color:inherit;font:inherit;width:90px">
-        </form>
-        <button class="icon-btn" id="themeToggle" type="button" aria-label="테마 전환">
-          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
-        </button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>[##_page_title_##]</title>
+    <meta name="description" content="[##_desc_##]" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="[##_title_##]"
+      href="[##_rss_url_##]"
+    />
+    <link
+      rel="stylesheet"
+      as="style"
+      crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" type="text/css" href="./style.css" />
+  </head>
+  <body id="[##_body_id_##]">
+    <s_t3>
+      <!-- reading progress (CSS shows it only on permalink) -->
+      <div class="progress-track">
+        <div class="progress-bar" id="progressBar"></div>
       </div>
-    </div>
-  </header>
 
-  [##_revenue_list_upper_##]
-
-  <main class="container">
-  <div class="layout">
-
-    <!-- ===================== MAIN COLUMN ===================== -->
-    <div class="main-col">
-
-      <!-- index 전용 인트로 (목록계열 페이지에서만 노출) -->
-      <section class="blog-hero hero">
-        <s_if_var_eyebrow><div class="eyebrow">[##_var_eyebrow_##]</div></s_if_var_eyebrow>
-        <h1>[##_title_##]</h1>
-        <p>[##_desc_##]</p>
-      </section>
-
-      <!-- ====== 공지사항 목록 (s_notice_rep) ====== -->
-      <s_notice_rep>
-        <div class="notice-item">
-          <span class="pin">NOTICE</span>
-          <a href="[##_notice_rep_link_##]">[##_notice_rep_title_##]</a>
+      <!-- ===================== HEADER (공통) ===================== -->
+      <header class="site-header">
+        <div class="container bar">
+          <a href="[##_blog_link_##]" class="brand">
+            <span class="logo"><s_if_var_logoImage><img src="[##_var_logoImage_##]" alt="[##_title_##]" /></s_if_var_logoImage><s_not_var_logoImage>[##_var_logoText_##]</s_not_var_logoImage></span>
+            <span>[##_title_##]</span>
+          </a>
+          <nav class="nav">
+            <a href="[##_blog_link_##]">홈</a>
+            <a href="[##_taglog_link_##]">태그</a>
+            <a href="[##_guestbook_link_##]">방명록</a>
+            <a href="[##_rss_url_##]">RSS</a>
+          </nav>
+          <div class="header-tools">
+            <form
+              class="search-mini"
+              onsubmit="
+                location.href =
+                  '[##_blog_link_##]/search/' +
+                  encodeURIComponent(this.kw.value);
+                return false;
+              "
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              >
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                name="kw"
+                class="ph"
+                placeholder="검색…"
+                style="
+                  border: none;
+                  background: transparent;
+                  outline: none;
+                  color: inherit;
+                  font: inherit;
+                  width: 90px;
+                "
+              />
+            </form>
+            <button
+              class="icon-btn"
+              id="themeToggle"
+              type="button"
+              aria-label="테마 전환"
+            >
+              <svg
+                class="moon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                ></path>
+              </svg>
+              <svg
+                class="sun"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="4"></circle>
+                <path
+                  d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+                ></path>
+              </svg>
+            </button>
+          </div>
         </div>
-      </s_notice_rep>
+      </header>
 
-      <!-- ====== 검색/리스트 결과 헤더 (s_list) ====== -->
-      <s_list>
-        <div class="searchList">
-          <h3><span class="kw">'[##_list_conform_##]'</span> 검색 결과 [##_list_count_##]건</h3>
-          <p>[##_list_description_##]</p>
-        </div>
-      </s_list>
+      [##_revenue_list_upper_##]
 
-      <!-- ====== 글 목록 (인덱스/카테고리/태그/검색) ====== -->
-      <div class="post-list on-index">
-        <s_index_article_rep>
-          <article class="post-item">
-            <div>
-              <s_article_rep_thumbnail>
-                <a href="[##_article_rep_link_##]" class="pthumb"><img src="[##_article_rep_thumbnail_url_##]" alt="[##_article_rep_title_##]"></a>
-              </s_article_rep_thumbnail>
-              <a href="[##_article_rep_category_link_##]" class="cat">[##_article_rep_category_##]</a>
-              <h2><a href="[##_article_rep_link_##]">[##_article_rep_title_##]</a></h2>
-              <p class="excerpt">[##_article_rep_summary_##]</p>
-              <div class="meta">
-                <span class="mono">[##_article_rep_simple_date_##]</span>
-                <span class="dot"></span>
-                <s_rp_count><span>댓글 [##_article_rep_rp_cnt_##]</span></s_rp_count>
+      <main class="container">
+        <div class="layout">
+          <!-- ===================== MAIN COLUMN ===================== -->
+          <div class="main-col">
+            <!-- index 전용 인트로 (목록계열 페이지에서만 노출) -->
+            <section class="blog-hero hero">
+              <s_if_var_eyebrow
+                ><div class="eyebrow">
+                  [##_var_eyebrow_##]
+                </div></s_if_var_eyebrow
+              >
+              <h1>[##_title_##]</h1>
+              <p>[##_desc_##]</p>
+            </section>
+
+            <!-- ====== 공지사항 목록 (s_notice_rep) ====== -->
+            <s_notice_rep>
+              <div class="notice-item">
+                <span class="pin">NOTICE</span>
+                <a href="[##_notice_rep_link_##]">[##_notice_rep_title_##]</a>
               </div>
-            </div>
-          </article>
-        </s_index_article_rep>
-      </div>
+            </s_notice_rep>
 
-      <!-- ====== 페이징 (s_paging) ====== -->
-      <s_paging>
-        <div class="paging">
-          <s_paging_prev><a href="[##_paging_prev_link_##]" class="prev">‹ 이전</a></s_paging_prev>
-          <s_paging_rep>
-            <a href="[##_paging_rep_link_##]" class="[##_paging_rep_class_##]">[##_paging_rep_no_##]</a>
-          </s_paging_rep>
-          <s_paging_next><a href="[##_paging_next_link_##]" class="next">다음 ›</a></s_paging_next>
-        </div>
-      </s_paging>
+            <!-- ====== 검색/리스트 결과 헤더 (s_list) ====== -->
+            <s_list>
+              <div class="searchList">
+                <h3>
+                  <span class="kw">'[##_list_conform_##]'</span> 검색 결과
+                  [##_list_count_##]건
+                </h3>
+                <p>[##_list_description_##]</p>
+              </div>
+            </s_list>
 
-      <!-- ====== 글 본문 (퍼머링크 전용) ====== -->
-      <s_permalink_article_rep>
-        <article class="post">
-          <div class="article-head">
-            <div class="breadcrumb">
-              <a href="[##_blog_link_##]">home</a><span class="sep">/</span>
-              <a href="[##_article_rep_category_link_##]">[##_article_rep_category_##]</a>
-            </div>
-            <h1>[##_article_rep_title_##]</h1>
-            <div class="article-meta">
-              <span class="author"><span class="a-ava">[##_article_rep_author_##]</span> [##_article_rep_author_##]</span>
-              <span class="dot"></span>
-              <span class="mono">[##_article_rep_date_##]</span>
-            </div>
-          </div>
-
-          <!-- 글 관리 (관리자에게만 노출) -->
-          <s_ad_div>
-            <div class="admin-menu">
-              <a href="[##_s_ad_m_link_##]">수정</a>
-              <a href="#" onclick="[##_s_ad_d_onclick_##]">삭제</a>
-              <a href="#" onclick="[##_s_ad_s2_onclick_##]">[##_s_ad_s2_label_##]</a>
-            </div>
-          </s_ad_div>
-
-          <div class="article-body" id="articleBody">
-            [##_article_rep_desc_##]
-          </div>
-
-          <!-- 태그 -->
-          <s_tag_label>
-            <div class="tag-label">
-              <span class="tag-lead">// tags</span>
-              [##_tag_label_rep_##]
-            </div>
-          </s_tag_label>
-
-          <!-- 카테고리의 다른 글 -->
-          <s_article_related>
-            <div class="related">
-              <div class="rel-title">// '[##_article_rep_category_##]' 카테고리의 다른 글</div>
-              <ul>
-                <s_article_related_rep>
-                  <li class="[##_article_related_rep_type_##]">
-                    <a href="[##_article_related_rep_link_##]">
-                      <s_article_related_rep_thumbnail>
-                        <span class="thumb_related"><img src="[##_article_related_rep_thumbnail_link_##]" alt=""></span>
-                      </s_article_related_rep_thumbnail>
-                      <span class="txt_related">[##_article_related_rep_title_##]<span class="date_related">[##_article_related_rep_date_##]</span></span>
-                    </a>
-                  </li>
-                </s_article_related_rep>
-              </ul>
-            </div>
-          </s_article_related>
-
-          <!-- 이전 / 다음 글 -->
-          <div class="prevnext">
-            <s_article_prev>
-              <a href="[##_article_prev_link_##]" class="pn-card prev">
-                <div class="dir">← 이전 글</div>
-                <div class="t">[##_article_prev_title_##]</div>
-              </a>
-            </s_article_prev>
-            <s_article_next>
-              <a href="[##_article_next_link_##]" class="pn-card next">
-                <div class="dir">다음 글 →</div>
-                <div class="t">[##_article_next_title_##]</div>
-              </a>
-            </s_article_next>
-          </div>
-        </article>
-
-        <!-- ====== 댓글 (s_rp) ====== -->
-        <s_rp>
-          <div class="comments" id="comment">
-            <h3 class="comments-title">댓글 <s_rp_count><em>[##_rp_count_##]</em></s_rp_count></h3>
-            <ul class="comment-list">
-              <s_rp_rep>
-                <li id="[##_rp_rep_id_##]" class="comment-item [##_rp_rep_class_##]">
-                  <div class="comment-meta">
-                    <span class="comment-name">[##_rp_rep_name_##]</span>
-                    <span class="comment-date">[##_rp_rep_date_##]</span>
+            <!-- ====== 글 목록 (인덱스/카테고리/태그/검색) ====== -->
+            <div class="post-list on-index">
+              <s_index_article_rep>
+                <article class="post-item">
+                  <div>
+                    <s_article_rep_thumbnail>
+                      <a href="[##_article_rep_link_##]" class="pthumb"
+                        ><img
+                          src="[##_article_rep_thumbnail_url_##]"
+                          alt="[##_article_rep_title_##]"
+                      /></a>
+                    </s_article_rep_thumbnail>
+                    <a href="[##_article_rep_category_link_##]" class="cat"
+                      >[##_article_rep_category_##]</a
+                    >
+                    <h2>
+                      <a href="[##_article_rep_link_##]"
+                        >[##_article_rep_title_##]</a
+                      >
+                    </h2>
+                    <p class="excerpt">[##_article_rep_summary_##]</p>
+                    <div class="meta">
+                      <span class="mono">[##_article_rep_simple_date_##]</span>
+                      <span class="dot"></span>
+                      <s_rp_count
+                        ><span
+                          >댓글 [##_article_rep_rp_cnt_##]</span
+                        ></s_rp_count
+                      >
+                    </div>
                   </div>
-                  <div class="comment-body">[##_rp_rep_desc_##]</div>
-                  <div class="comment-reply"><a href="#" onclick="[##_rp_rep_onclick_##]">답글</a></div>
-                </li>
-              </s_rp_rep>
-            </ul>
+                </article>
+              </s_index_article_rep>
+            </div>
 
-            <s_rp_input_form>
-              <div class="comment-form">
-                <s_rp_guest>
-                  <div class="form-row">
-                    <input type="text" name="[##_rp_input_name_##]" placeholder="이름">
-                    <input type="password" name="[##_rp_input_password_##]" placeholder="비밀번호">
-                    <input type="text" name="[##_rp_input_homepage_##]" placeholder="홈페이지 (선택)">
+            <!-- ====== 페이징 (s_paging) ====== -->
+            <s_paging>
+              <div class="paging">
+                <s_paging_prev
+                  ><a href="[##_paging_prev_link_##]" class="prev"
+                    >‹ 이전</a
+                  ></s_paging_prev
+                >
+                <s_paging_rep>
+                  <a
+                    href="[##_paging_rep_link_##]"
+                    class="[##_paging_rep_class_##]"
+                    >[##_paging_rep_no_##]</a
+                  >
+                </s_paging_rep>
+                <s_paging_next
+                  ><a href="[##_paging_next_link_##]" class="next"
+                    >다음 ›</a
+                  ></s_paging_next
+                >
+              </div>
+            </s_paging>
+
+            <!-- ====== 글 본문 (퍼머링크 전용) ====== -->
+            <s_permalink_article_rep>
+              <article class="post">
+                <div class="article-head">
+                  <div class="breadcrumb">
+                    <a href="[##_blog_link_##]">home</a
+                    ><span class="sep">/</span>
+                    <a href="[##_article_rep_category_link_##]"
+                      >[##_article_rep_category_##]</a
+                    >
                   </div>
-                </s_rp_guest>
-                <textarea name="[##_rp_input_comment_##]" placeholder="댓글을 입력하세요"></textarea>
-                <div class="form-actions">
-                  <s_rp_guest><label class="secret"><input type="checkbox" name="[##_rp_input_secret_##]"> 비밀댓글</label></s_rp_guest>
-                  <a href="#" class="btn-submit" onclick="[##_rp_input_button_##]">댓글 등록</a>
+                  <h1>[##_article_rep_title_##]</h1>
+                  <div class="article-meta">
+                    <span class="author"
+                      ><span class="a-ava">[##_article_rep_author_##]</span>
+                      [##_article_rep_author_##]</span
+                    >
+                    <span class="dot"></span>
+                    <span class="mono">[##_article_rep_date_##]</span>
+                  </div>
                 </div>
-              </div>
-            </s_rp_input_form>
+
+                <!-- 글 관리 (관리자에게만 노출) -->
+                <s_ad_div>
+                  <div class="admin-menu">
+                    <a href="[##_s_ad_m_link_##]">수정</a>
+                    <a href="#" onclick="[##_s_ad_d_onclick_##]">삭제</a>
+                    <a href="#" onclick="[##_s_ad_s2_onclick_##]"
+                      >[##_s_ad_s2_label_##]</a
+                    >
+                  </div>
+                </s_ad_div>
+
+                <div class="article-body" id="articleBody">
+                  [##_article_rep_desc_##]
+                </div>
+
+                <!-- 태그 -->
+                <s_tag_label>
+                  <div class="tag-label">
+                    <span class="tag-lead">// tags</span>
+                    [##_tag_label_rep_##]
+                  </div>
+                </s_tag_label>
+
+                <!-- 카테고리의 다른 글 -->
+                <s_article_related>
+                  <div class="related">
+                    <div class="rel-title">
+                      // '[##_article_rep_category_##]' 카테고리의 다른 글
+                    </div>
+                    <ul>
+                      <s_article_related_rep>
+                        <li class="[##_article_related_rep_type_##]">
+                          <a href="[##_article_related_rep_link_##]">
+                            <s_article_related_rep_thumbnail>
+                              <span class="thumb_related"
+                                ><img
+                                  src="[##_article_related_rep_thumbnail_link_##]"
+                                  alt=""
+                              /></span>
+                            </s_article_related_rep_thumbnail>
+                            <span class="txt_related"
+                              >[##_article_related_rep_title_##]<span
+                                class="date_related"
+                                >[##_article_related_rep_date_##]</span
+                              ></span
+                            >
+                          </a>
+                        </li>
+                      </s_article_related_rep>
+                    </ul>
+                  </div>
+                </s_article_related>
+
+                <!-- 이전 / 다음 글 -->
+                <div class="prevnext">
+                  <s_article_prev>
+                    <a href="[##_article_prev_link_##]" class="pn-card prev">
+                      <div class="dir">← 이전 글</div>
+                      <div class="t">[##_article_prev_title_##]</div>
+                    </a>
+                  </s_article_prev>
+                  <s_article_next>
+                    <a href="[##_article_next_link_##]" class="pn-card next">
+                      <div class="dir">다음 글 →</div>
+                      <div class="t">[##_article_next_title_##]</div>
+                    </a>
+                  </s_article_next>
+                </div>
+              </article>
+
+              <!-- ====== 댓글 (s_rp) ====== -->
+              <s_rp>
+                <div class="comments" id="comment">
+                  <h3 class="comments-title">
+                    댓글 <s_rp_count><em>[##_rp_count_##]</em></s_rp_count>
+                  </h3>
+                  <ul class="comment-list">
+                    <s_rp_rep>
+                      <li
+                        id="[##_rp_rep_id_##]"
+                        class="comment-item [##_rp_rep_class_##]"
+                      >
+                        <div class="comment-meta">
+                          <span class="comment-name">[##_rp_rep_name_##]</span>
+                          <span class="comment-date">[##_rp_rep_date_##]</span>
+                        </div>
+                        <div class="comment-body">[##_rp_rep_desc_##]</div>
+                        <div class="comment-reply">
+                          <a href="#" onclick="[##_rp_rep_onclick_##]">답글</a>
+                        </div>
+                      </li>
+                    </s_rp_rep>
+                  </ul>
+
+                  <s_rp_input_form>
+                    <div class="comment-form">
+                      <s_rp_guest>
+                        <div class="form-row">
+                          <input
+                            type="text"
+                            name="[##_rp_input_name_##]"
+                            placeholder="이름"
+                          />
+                          <input
+                            type="password"
+                            name="[##_rp_input_password_##]"
+                            placeholder="비밀번호"
+                          />
+                          <input
+                            type="text"
+                            name="[##_rp_input_homepage_##]"
+                            placeholder="홈페이지 (선택)"
+                          />
+                        </div>
+                      </s_rp_guest>
+                      <textarea
+                        name="[##_rp_input_comment_##]"
+                        placeholder="댓글을 입력하세요"
+                      ></textarea>
+                      <div class="form-actions">
+                        <s_rp_guest
+                          ><label class="secret"
+                            ><input
+                              type="checkbox"
+                              name="[##_rp_input_secret_##]"
+                            />
+                            비밀댓글</label
+                          ></s_rp_guest
+                        >
+                        <a
+                          href="#"
+                          class="btn-submit"
+                          onclick="[##_rp_input_button_##]"
+                          >댓글 등록</a
+                        >
+                      </div>
+                    </div>
+                  </s_rp_input_form>
+                </div>
+              </s_rp>
+            </s_permalink_article_rep>
           </div>
-        </s_rp>
-      </s_permalink_article_rep>
 
-    </div>
+          <!-- ===================== SIDEBAR (목록계열 노출) ===================== -->
+          <aside class="site-sidebar sidebar">
+            <div class="profile-card">
+              <div class="ava"><s_if_var_logoImage><img src="[##_var_logoImage_##]" alt="[##_blogger_##]" /></s_if_var_logoImage><s_not_var_logoImage>[##_var_logoText_##]</s_not_var_logoImage></div>
+              <div class="name">[##_blogger_##]</div>
+              <div class="role">tech blog</div>
+              <div class="bio">[##_desc_##]</div>
+              <div class="socials">
+                <a href="[##_rss_url_##]" aria-label="rss"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"></path>
+                    <circle
+                      cx="5"
+                      cy="19"
+                      r="1.5"
+                      fill="currentColor"
+                    ></circle></svg
+                ></a>
+                <a href="[##_guestbook_link_##]" aria-label="guestbook"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                    ></path></svg
+                ></a>
+                <a href="[##_taglog_link_##]" aria-label="tags"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3H4a1 1 0 0 0-1 1v5.59a2 2 0 0 0 .59 1.41l9.58 9.59a2 2 0 0 0 2.83 0l4.59-4.59a2 2 0 0 0 0-2.83z"
+                    ></path></svg
+                ></a>
+              </div>
+            </div>
 
-    <!-- ===================== SIDEBAR (목록계열 노출) ===================== -->
-    <aside class="site-sidebar sidebar">
-      <div class="profile-card">
-        <div class="ava">R</div>
-        <div class="name">[##_blogger_##]</div>
-        <div class="role">tech blog</div>
-        <div class="bio">[##_desc_##]</div>
-        <div class="socials">
-          <a href="[##_rss_url_##]" aria-label="rss"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1.5" fill="currentColor"></circle></svg></a>
-          <a href="[##_guestbook_link_##]" aria-label="guestbook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></a>
-          <a href="[##_taglog_link_##]" aria-label="tags"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3H4a1 1 0 0 0-1 1v5.59a2 2 0 0 0 .59 1.41l9.58 9.59a2 2 0 0 0 2.83 0l4.59-4.59a2 2 0 0 0 0-2.83z"></path></svg></a>
+            <div class="side-card">
+              <div class="side-title">// categories</div>
+              <div class="cat-tree">[##_category_list_##]</div>
+            </div>
+
+            <div class="side-card">
+              <div class="side-title">// search</div>
+              <form
+                class="search-form"
+                onsubmit="
+                  location.href =
+                    '[##_blog_link_##]/search/' +
+                    encodeURIComponent(this.kw.value);
+                  return false;
+                "
+              >
+                <input name="kw" type="text" placeholder="키워드 검색…" />
+                <button type="submit" aria-label="검색">
+                  <svg
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  >
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                </button>
+              </form>
+            </div>
+
+            <div class="side-card">
+              <div class="side-title">// visitors</div>
+              <div class="count-row">
+                <span>today <b>[##_count_today_##]</b></span>
+                <span>total <b>[##_count_total_##]</b></span>
+              </div>
+            </div>
+          </aside>
         </div>
-      </div>
+      </main>
 
-      <div class="side-card">
-        <div class="side-title">// categories</div>
-        <div class="cat-tree">[##_category_list_##]</div>
-      </div>
+      [##_revenue_list_lower_##]
 
-      <div class="side-card">
-        <div class="side-title">// search</div>
-        <form class="search-form" onsubmit="location.href='[##_blog_link_##]/search/'+encodeURIComponent(this.kw.value);return false;">
-          <input name="kw" type="text" placeholder="키워드 검색…">
-          <button type="submit" aria-label="검색"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button>
-        </form>
-      </div>
-
-      <div class="side-card">
-        <div class="side-title">// visitors</div>
-        <div class="count-row">
-          <span>today <b>[##_count_today_##]</b></span>
-          <span>total <b>[##_count_total_##]</b></span>
+      <!-- ===================== FOOTER (공통) ===================== -->
+      <footer class="site-footer">
+        <div class="container row">
+          <span class="mono">[##_title_##]</span>
+          <span>© [##_blogger_##]</span>
+          <span style="margin-left: auto" class="mono">powered by Tistory</span>
         </div>
-      </div>
-    </aside>
-
-  </div>
-  </main>
-
-  [##_revenue_list_lower_##]
-
-  <!-- ===================== FOOTER (공통) ===================== -->
-  <footer class="site-footer">
-    <div class="container row">
-      <span class="mono">[##_title_##]</span>
-      <span>© [##_blogger_##]</span>
-      <span style="margin-left:auto" class="mono">powered by Tistory</span>
-    </div>
-  </footer>
-
-</s_t3>
-<script src="./skin.js"></script>
-</body>
+      </footer>
+    </s_t3>
+    <script src="./skin.js"></script>
+  </body>
 </html>

@@ -6,14 +6,21 @@
   try {
     var saved = localStorage.getItem('rootlog-theme');
     if (saved) root.setAttribute('data-theme', saved);
-    else if (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) root.setAttribute('data-theme', 'dark');
+    else if (
+      window.matchMedia &&
+      matchMedia('(prefers-color-scheme: dark)').matches
+    )
+      root.setAttribute('data-theme', 'dark');
   } catch (e) {}
   var toggle = document.getElementById('themeToggle');
-  if (toggle) toggle.addEventListener('click', function () {
-    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('rootlog-theme', next); } catch (e) {}
-  });
+  if (toggle)
+    toggle.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try {
+        localStorage.setItem('rootlog-theme', next);
+      } catch (e) {}
+    });
 
   // ---- reading progress (permalink only) ----
   var bar = document.getElementById('progressBar');
@@ -22,10 +29,14 @@
     document.querySelector('.progress-track').style.display = 'block';
     var prog = function () {
       var h = document.documentElement;
-      var pct = (h.scrollHeight - h.clientHeight) > 0 ? (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100 : 0;
+      var pct =
+        h.scrollHeight - h.clientHeight > 0
+          ? (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100
+          : 0;
       bar.style.width = pct + '%';
     };
-    addEventListener('scroll', prog, { passive: true }); prog();
+    addEventListener('scroll', prog, { passive: true });
+    prog();
   }
 
   // ---- auto TOC from article headings ----
@@ -42,7 +53,9 @@
         var a = document.createElement('a');
         a.href = '#' + h.id;
         a.textContent = h.textContent;
-        li.appendChild(a); ul.appendChild(li); links.push(a);
+        li.appendChild(a);
+        ul.appendChild(li);
+        links.push(a);
       });
       var card = document.createElement('div');
       card.className = 'toc-card';
@@ -62,11 +75,16 @@
 
       // scroll spy
       var spy = function () {
-        var pos = scrollY + 120, cur = hs[0];
-        for (var i = 0; i < hs.length; i++) if (hs[i].offsetTop <= pos) cur = hs[i];
-        links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + cur.id); });
+        var pos = scrollY + 120,
+          cur = hs[0];
+        for (var i = 0; i < hs.length; i++)
+          if (hs[i].offsetTop <= pos) cur = hs[i];
+        links.forEach(function (a) {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + cur.id);
+        });
       };
-      addEventListener('scroll', spy, { passive: true }); spy();
+      addEventListener('scroll', spy, { passive: true });
+      spy();
     }
   }
 
@@ -74,15 +92,19 @@
   document.querySelectorAll('.article-body pre').forEach(function (pre) {
     if (pre.querySelector('.cb-copy')) return;
     var btn = document.createElement('button');
-    btn.type = 'button'; btn.className = 'cb-copy';
+    btn.type = 'button';
+    btn.className = 'cb-copy';
     btn.textContent = 'copy';
-    btn.style.cssText = 'position:absolute;top:8px;right:10px;font-family:var(--font-mono);font-size:11px;color:var(--text-3);background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:3px 8px;cursor:pointer';
+    btn.style.cssText =
+      'position:absolute;top:8px;right:10px;font-family:var(--font-mono);font-size:11px;color:var(--text-3);background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:3px 8px;cursor:pointer';
     pre.style.position = 'relative';
     btn.addEventListener('click', function () {
       var code = pre.querySelector('code') || pre;
       if (navigator.clipboard) navigator.clipboard.writeText(code.innerText);
       btn.textContent = '✓ copied';
-      setTimeout(function () { btn.textContent = 'copy'; }, 1400);
+      setTimeout(function () {
+        btn.textContent = 'copy';
+      }, 1400);
     });
     pre.appendChild(btn);
   });
